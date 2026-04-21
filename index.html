@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Is Academic Success Linked More to Discipline Than Intelligence?</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f5f4f0;color:#1a1a1a;min-height:100vh}
+.nav{background:#fff;border-bottom:1px solid #e5e5e5;padding:0 1.5rem;display:flex;align-items:center;justify-content:space-between;height:54px;position:sticky;top:0;z-index:10}
+.nav-left{display:flex;align-items:center;gap:10px}
+.nav-logo{width:28px;height:28px;background:#534AB7;border-radius:7px;display:flex;align-items:center;justify-content:center}
+.nav-logo svg{width:16px;height:16px}
+.nav-title{font-size:13px;font-weight:600;color:#1a1a1a}
+.nav-sub{font-size:11px;color:#888}
+.nav-tabs{display:flex}
+.tab-btn{padding:0 16px;height:54px;border:none;background:transparent;font-size:13px;cursor:pointer;color:#888;border-bottom:2px solid transparent;font-family:inherit;transition:all 0.15s}
+.tab-btn.active{color:#534AB7;border-bottom-color:#534AB7;font-weight:500}
+.tab-btn:hover:not(.active){color:#333}
+
+.page{display:none;padding:2rem 1rem;max-width:620px;margin:0 auto}
+.page.active{display:block}
+
+/* Hero card */
+.hero{background:#fff;border:1px solid #e5e5e5;border-radius:14px;padding:2rem 1.75rem;margin-bottom:1.25rem;text-align:center}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;background:#EEEDFE;color:#3C3489;font-size:11px;font-weight:600;padding:4px 12px;border-radius:20px;letter-spacing:0.04em;margin-bottom:14px;text-transform:uppercase}
+.hero h1{font-size:20px;font-weight:700;line-height:1.45;color:#1a1a1a;margin-bottom:10px}
+.hero-meta{font-size:13px;color:#888;margin-bottom:18px}
+.members-wrap{border-top:1px solid #f0efeb;padding-top:14px;margin-top:4px}
+.members-label{font-size:11px;color:#aaa;margin-bottom:8px;text-transform:uppercase;letter-spacing:0.05em}
+.members-row{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.member-chip{display:inline-flex;align-items:center;gap:5px;background:#f5f4f0;border:1px solid #e5e5e5;border-radius:20px;padding:4px 10px;font-size:12px;color:#444;font-weight:500}
+.member-dot{width:6px;height:6px;background:#534AB7;border-radius:50%;flex-shrink:0}
+
+/* Progress */
+.prog-wrap{margin-bottom:1.5rem}
+.prog-track{height:3px;background:#e5e5e5;border-radius:2px}
+.prog-fill{height:3px;background:#534AB7;border-radius:2px;transition:width 0.35s ease}
+.prog-text{font-size:12px;color:#888;margin-top:5px}
+
+.sec-label{display:inline-block;font-size:11px;font-weight:600;color:#3C3489;background:#EEEDFE;padding:4px 10px;border-radius:20px;letter-spacing:0.05em;text-transform:uppercase;margin-bottom:12px}
+
+.q-card{background:#fff;border:1px solid #e5e5e5;border-radius:12px;padding:1.2rem 1.25rem;margin-bottom:10px}
+.q-label{font-size:15px;font-weight:500;color:#1a1a1a;margin-bottom:12px;line-height:1.4}
+.req{color:#E24B4A;margin-left:2px}
+.opt-tag{font-size:11px;color:#888;font-weight:400;margin-left:6px}
+
+.choices{display:flex;flex-direction:column;gap:7px}
+.choice{display:flex;align-items:center;gap:10px;padding:9px 12px;border:1px solid #e5e5e5;border-radius:8px;cursor:pointer;transition:all 0.13s;user-select:none}
+.choice:hover{border-color:#AFA9EC;background:#FAFAFE}
+.choice.sel{border-color:#534AB7;background:#EEEDFE}
+.cdot{width:15px;height:15px;border-radius:50%;border:1.5px solid #ccc;flex-shrink:0;transition:all 0.13s}
+.choice.sel .cdot{background:#534AB7;border-color:#534AB7}
+.clabel{font-size:14px;color:#1a1a1a}
+
+.rating-row{display:flex;gap:6px;flex-wrap:wrap}
+.r-btn{width:40px;height:40px;border:1px solid #e5e5e5;border-radius:8px;background:#fff;font-size:14px;cursor:pointer;color:#1a1a1a;font-family:inherit;transition:all 0.13s}
+.r-btn:hover{border-color:#AFA9EC}
+.r-btn.sel{background:#534AB7;border-color:#534AB7;color:#fff;font-weight:500}
+.rating-hint{display:flex;justify-content:space-between;font-size:11px;color:#aaa;margin-top:5px}
+
+input[type=text],select{width:100%;padding:10px 12px;font-size:14px;border:1px solid #e5e5e5;border-radius:8px;background:#fff;color:#1a1a1a;outline:none;font-family:inherit;transition:border-color 0.13s}
+input[type=text]:focus,select:focus{border-color:#534AB7;box-shadow:0 0 0 3px rgba(83,74,183,0.1)}
+select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23888' d='M6 8L1 3h10z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:32px}
+
+.actions{display:flex;justify-content:space-between;align-items:center;margin-top:1.5rem}
+.btn-back{padding:9px 18px;border:1px solid #e5e5e5;border-radius:8px;background:#fff;font-size:14px;cursor:pointer;color:#555;font-family:inherit}
+.btn-back:hover{background:#f5f4f0}
+.btn-next{padding:9px 24px;border:none;border-radius:8px;background:#534AB7;color:#fff;font-size:14px;font-weight:500;cursor:pointer;font-family:inherit;transition:background 0.13s}
+.btn-next:hover{background:#3C3489}
+.btn-next:active{transform:scale(0.98)}
+.btn-submit{padding:9px 24px;border:none;border-radius:8px;background:#1D9E75;color:#fff;font-size:14px;font-weight:500;cursor:pointer;font-family:inherit;transition:background 0.13s}
+.btn-submit:hover{background:#0F6E56}
+
+.err{font-size:12px;color:#E24B4A;margin-top:6px;display:none}
+.err.show{display:block}
+
+/* Success */
+.success-wrap{text-align:center;padding:3rem 1rem}
+.success-icon{width:56px;height:56px;background:#EAF3DE;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1.1rem}
+.success-wrap h2{font-size:20px;font-weight:600;margin-bottom:8px}
+.success-wrap p{font-size:14px;color:#888;margin-bottom:1.5rem}
+.success-group{display:inline-flex;align-items:center;gap:6px;background:#EEEDFE;color:#3C3489;font-size:12px;font-weight:500;padding:5px 14px;border-radius:20px;margin-top:0.5rem}
+
+/* Responses tab */
+.sheet-page{max-width:100%;padding:1.5rem}
+.sheet-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;flex-wrap:wrap;gap:8px}
+.sheet-top h2{font-size:16px;font-weight:500}
+.count-badge{font-size:12px;background:#EEEDFE;color:#3C3489;padding:3px 10px;border-radius:20px;font-weight:500}
+.btn-export{padding:7px 14px;border:1px solid #e5e5e5;border-radius:8px;background:#fff;font-size:13px;cursor:pointer;color:#555;font-family:inherit}
+.btn-export:hover{background:#f5f4f0}
+.btn-clear{padding:7px 14px;border:1px solid #F09595;border-radius:8px;background:#fff;font-size:13px;cursor:pointer;color:#A32D2D;font-family:inherit}
+.btn-clear:hover{background:#FCEBEB}
+.table-wrap{overflow-x:auto;border-radius:10px;border:1px solid #e5e5e5}
+table{width:100%;border-collapse:collapse;background:#fff;min-width:1100px}
+thead tr{background:#f5f4f0;border-bottom:1px solid #e5e5e5}
+th{padding:9px 11px;text-align:left;font-weight:500;color:#555;white-space:nowrap;font-size:11px;text-transform:uppercase;letter-spacing:0.04em}
+td{padding:9px 11px;border-bottom:1px solid #f0efeb;color:#1a1a1a;font-size:12px;vertical-align:top;white-space:nowrap}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#FAFAFE}
+.no-data{text-align:center;padding:3rem 1rem;color:#aaa;font-size:14px;white-space:normal}
+</style>
+</head>
+<body>
+
+<div class="nav">
+  <div class="nav-left">
+    <div class="nav-logo">
+      <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="8" cy="8" r="5" stroke="#fff" stroke-width="1.5"/>
+        <path d="M8 5v3l2 1.5" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div>
+      <div class="nav-title">Insight Alliance</div>
+      <div class="nav-sub">Research Survey</div>
+    </div>
+  </div>
+  <div class="nav-tabs">
+    <button class="tab-btn active" id="tab-form" onclick="showTab('form-tab','tab-form')">Form</button>
+    <button class="tab-btn" id="tab-data" onclick="showTab('data-tab','tab-data')">Responses</button>
+  </div>
+</div>
+
+<!-- FORM TAB -->
+<div id="form-tab" class="page active">
+
+  <!-- Step 0: Intro -->
+  <div id="step-0">
+    <div class="hero">
+      <div class="hero-badge">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><circle cx="6" cy="6" r="5" stroke="#3C3489" stroke-width="1.2"/><path d="M6 3.5v2.8l1.5 1" stroke="#3C3489" stroke-width="1.2" stroke-linecap="round"/></svg>
+        Insight Alliance
+      </div>
+      <h1>Is Academic Success Linked More to Discipline Than Intelligence?</h1>
+      <div class="hero-meta">Research survey &nbsp;·&nbsp; 12 questions &nbsp;·&nbsp; ~3 minutes</div>
+      <div class="members-wrap">
+        <div class="members-label">Conducted by</div>
+        <div class="members-row">
+          <span class="member-chip"><span class="member-dot"></span>Sadaqat Ali</span>
+          <span class="member-chip"><span class="member-dot"></span>Azizullah</span>
+          <span class="member-chip"><span class="member-dot"></span>Wafa Hussain</span>
+          <span class="member-chip"><span class="member-dot"></span>Arshad</span>
+          <span class="member-chip"><span class="member-dot"></span>Zeeshan</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-label">Your name <span class="opt-tag">(optional)</span></div>
+      <input type="text" id="inp-name" placeholder="e.g. Ali Hassan" />
+    </div>
+    <div class="q-card">
+      <div class="q-label">Field of study <span class="req">*</span></div>
+      <input type="text" id="inp-field" placeholder="e.g. Computer Science, Business, Medicine…" />
+      <div class="err" id="err-field">Please enter your field of study.</div>
+    </div>
+    <div class="actions">
+      <div></div>
+      <button class="btn-next" onclick="startForm()">Start survey →</button>
+    </div>
+  </div>
+
+  <!-- Step 1: Section 1 -->
+  <div id="step-1" style="display:none">
+    <div class="prog-wrap">
+      <div class="prog-track"><div class="prog-fill" style="width:10%"></div></div>
+      <div class="prog-text">Section 1 of 4 — Academic Background</div>
+    </div>
+    <div class="sec-label">Section 1 — Academic Background</div>
+
+    <div class="q-card">
+      <div class="q-label">What is your current CGPA? <span class="req">*</span></div>
+      <div class="choices" id="q1">
+        <div class="choice" onclick="pick('q1',this,'0–2.0')"><div class="cdot"></div><span class="clabel">0–2.0</span></div>
+        <div class="choice" onclick="pick('q1',this,'2.1–2.5')"><div class="cdot"></div><span class="clabel">2.1–2.5</span></div>
+        <div class="choice" onclick="pick('q1',this,'2.6–3.0')"><div class="cdot"></div><span class="clabel">2.6–3.0</span></div>
+        <div class="choice" onclick="pick('q1',this,'3.1–3.5')"><div class="cdot"></div><span class="clabel">3.1–3.5</span></div>
+        <div class="choice" onclick="pick('q1',this,'3.6–4.0')"><div class="cdot"></div><span class="clabel">3.6–4.0</span></div>
+      </div>
+      <div class="err" id="err-q1">Please select an option.</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-label">What is your current semester of study? <span class="req">*</span></div>
+      <select id="q2" onchange="answers.q2=this.value;document.getElementById('err-q2').classList.remove('show')">
+        <option value="">— select semester —</option>
+        <option>1st Semester</option>
+        <option>2nd Semester</option>
+        <option>3rd Semester</option>
+        <option>4th Semester</option>
+        <option>5th Semester</option>
+        <option>6th Semester</option>
+        <option>7th Semester</option>
+        <option>8th Semester</option>
+      </select>
+      <div class="err" id="err-q2">Please select your semester.</div>
+    </div>
+
+    <div class="actions">
+      <button class="btn-back" onclick="showStep(0)">← Back</button>
+      <button class="btn-next" onclick="nextFrom(1)">Next →</button>
+    </div>
+  </div>
+
+  <!-- Step 2: Section 2 -->
+  <div id="step-2" style="display:none">
+    <div class="prog-wrap">
+      <div class="prog-track"><div class="prog-fill" style="width:35%"></div></div>
+      <div class="prog-text">Section 2 of 4 — Discipline & Habits</div>
+    </div>
+    <div class="sec-label">Section 2 — Discipline & Habits</div>
+
+    <div class="q-card">
+      <div class="q-label">Do you follow a fixed daily study schedule? <span class="req">*</span></div>
+      <div class="choices" id="q3">
+        <div class="choice" onclick="pick('q3',this,'Never')"><div class="cdot"></div><span class="clabel">Never</span></div>
+        <div class="choice" onclick="pick('q3',this,'Rarely')"><div class="cdot"></div><span class="clabel">Rarely</span></div>
+        <div class="choice" onclick="pick('q3',this,'Sometimes')"><div class="cdot"></div><span class="clabel">Sometimes</span></div>
+        <div class="choice" onclick="pick('q3',this,'Always')"><div class="cdot"></div><span class="clabel">Always</span></div>
+      </div>
+      <div class="err" id="err-q3">Please select an option.</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-label">How many hours do you study per day on average? <span class="req">*</span></div>
+      <div class="choices" id="q4">
+        <div class="choice" onclick="pick('q4',this,'Less than 1 hr')"><div class="cdot"></div><span class="clabel">Less than 1 hr</span></div>
+        <div class="choice" onclick="pick('q4',this,'1–2 hrs')"><div class="cdot"></div><span class="clabel">1–2 hrs</span></div>
+        <div class="choice" onclick="pick('q4',this,'3–4 hrs')"><div class="cdot"></div><span class="clabel">3–4 hrs</span></div>
+        <div class="choice" onclick="pick('q4',this,'5+ hrs')"><div class="cdot"></div><span class="clabel">5+ hrs</span></div>
+      </div>
+      <div class="err" id="err-q4">Please select an option.</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-label">How often do you submit assignments on time? <span class="req">*</span></div>
+      <div class="choices" id="q5">
+        <div class="choice" onclick="pick('q5',this,'Never')"><div class="cdot"></div><span class="clabel">Never</span></div>
+        <div class="choice" onclick="pick('q5',this,'Sometimes')"><div class="cdot"></div><span class="clabel">Sometimes</span></div>
+        <div class="choice" onclick="pick('q5',this,'Usually')"><div class="cdot"></div><span class="clabel">Usually</span></div>
+        <div class="choice" onclick="pick('q5',this,'Always')"><div class="cdot"></div><span class="clabel">Always</span></div>
+      </div>
+      <div class="err" id="err-q5">Please select an option.</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-label">How would you rate your ability to avoid distractions while studying? <span class="req">*</span></div>
+      <div class="rating-row" id="q6">
+        <button class="r-btn" onclick="pickRating('q6',this,'1')">1</button>
+        <button class="r-btn" onclick="pickRating('q6',this,'2')">2</button>
+        <button class="r-btn" onclick="pickRating('q6',this,'3')">3</button>
+        <button class="r-btn" onclick="pickRating('q6',this,'4')">4</button>
+        <button class="r-btn" onclick="pickRating('q6',this,'5')">5</button>
+      </div>
+      <div class="rating-hint"><span>Very poor</span><span>Excellent</span></div>
+      <div class="err" id="err-q6">Please select a rating.</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-label">When you don't feel like studying, what do you do? <span class="req">*</span></div>
+      <div class="choices" id="q7">
+        <div class="choice" onclick="pick('q7',this,'Skip it')"><div class="cdot"></div><span class="clabel">Skip it</span></div>
+        <div class="choice" onclick="pick('q7',this,'Force myself to study')"><div class="cdot"></div><span class="clabel">Force myself to study</span></div>
+        <div class="choice" onclick="pick('q7',this,'Wait for motivation')"><div class="cdot"></div><span class="clabel">Wait for motivation</span></div>
+        <div class="choice" onclick="pick('q7',this,'Follow fixed routine regardless')"><div class="cdot"></div><span class="clabel">Follow fixed routine regardless</span></div>
+      </div>
+      <div class="err" id="err-q7">Please select an option.</div>
+    </div>
+
+    <div class="actions">
+      <button class="btn-back" onclick="showStep(1)">← Back</button>
+      <button class="btn-next" onclick="nextFrom(2)">Next →</button>
+    </div>
+  </div>
+
+  <!-- Step 3: Section 3 -->
+  <div id="step-3" style="display:none">
+    <div class="prog-wrap">
+      <div class="prog-track"><div class="prog-fill" style="width:65%"></div></div>
+      <div class="prog-text">Section 3 of 4 — Intelligence & Learning</div>
+    </div>
+    <div class="sec-label">Section 3 — Intelligence & Learning</div>
+
+    <div class="q-card">
+      <div class="q-label">How quickly do you grasp new concepts compared to your peers? <span class="req">*</span></div>
+      <div class="choices" id="q8">
+        <div class="choice" onclick="pick('q8',this,'Much slower')"><div class="cdot"></div><span class="clabel">Much slower</span></div>
+        <div class="choice" onclick="pick('q8',this,'Slower')"><div class="cdot"></div><span class="clabel">Slower</span></div>
+        <div class="choice" onclick="pick('q8',this,'About the same')"><div class="cdot"></div><span class="clabel">About the same</span></div>
+        <div class="choice" onclick="pick('q8',this,'Faster')"><div class="cdot"></div><span class="clabel">Faster</span></div>
+        <div class="choice" onclick="pick('q8',this,'Much faster')"><div class="cdot"></div><span class="clabel">Much faster</span></div>
+      </div>
+      <div class="err" id="err-q8">Please select an option.</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-label">Do you rely more on understanding deeply or memorizing content? <span class="req">*</span></div>
+      <div class="choices" id="q9">
+        <div class="choice" onclick="pick('q9',this,'Mostly memorization')"><div class="cdot"></div><span class="clabel">Mostly memorization</span></div>
+        <div class="choice" onclick="pick('q9',this,'Mix of both')"><div class="cdot"></div><span class="clabel">Mix of both</span></div>
+        <div class="choice" onclick="pick('q9',this,'Mostly understanding')"><div class="cdot"></div><span class="clabel">Mostly understanding</span></div>
+      </div>
+      <div class="err" id="err-q9">Please select an option.</div>
+    </div>
+
+    <div class="actions">
+      <button class="btn-back" onclick="showStep(2)">← Back</button>
+      <button class="btn-next" onclick="nextFrom(3)">Next →</button>
+    </div>
+  </div>
+
+  <!-- Step 4: Section 4 -->
+  <div id="step-4" style="display:none">
+    <div class="prog-wrap">
+      <div class="prog-track"><div class="prog-fill" style="width:88%"></div></div>
+      <div class="prog-text">Section 4 of 4 — almost done!</div>
+    </div>
+    <div class="sec-label">Section 4 — Opinion & Self-Reflection</div>
+
+    <div class="q-card">
+      <div class="q-label">What do you think contributes MORE to your academic results? <span class="req">*</span></div>
+      <div class="choices" id="q10">
+        <div class="choice" onclick="pick('q10',this,'Natural intelligence')"><div class="cdot"></div><span class="clabel">Natural intelligence</span></div>
+        <div class="choice" onclick="pick('q10',this,'Consistent hard work')"><div class="cdot"></div><span class="clabel">Consistent hard work</span></div>
+        <div class="choice" onclick="pick('q10',this,'Both equally')"><div class="cdot"></div><span class="clabel">Both equally</span></div>
+        <div class="choice" onclick="pick('q10',this,'Neither — luck')"><div class="cdot"></div><span class="clabel">Neither — luck</span></div>
+      </div>
+      <div class="err" id="err-q10">Please select an option.</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-label">Have you ever seen a highly intelligent peer perform poorly due to lack of effort? <span class="req">*</span></div>
+      <div class="choices" id="q11">
+        <div class="choice" onclick="pick('q11',this,'Yes')"><div class="cdot"></div><span class="clabel">Yes</span></div>
+        <div class="choice" onclick="pick('q11',this,'No')"><div class="cdot"></div><span class="clabel">No</span></div>
+        <div class="choice" onclick="pick('q11',this,'Not sure')"><div class="cdot"></div><span class="clabel">Not sure</span></div>
+      </div>
+      <div class="err" id="err-q11">Please select an option.</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-label">Have you ever outperformed someone you consider smarter than you through hard work? <span class="req">*</span></div>
+      <div class="choices" id="q12">
+        <div class="choice" onclick="pick('q12',this,'Yes')"><div class="cdot"></div><span class="clabel">Yes</span></div>
+        <div class="choice" onclick="pick('q12',this,'No')"><div class="cdot"></div><span class="clabel">No</span></div>
+        <div class="choice" onclick="pick('q12',this,'Not applicable')"><div class="cdot"></div><span class="clabel">Not applicable</span></div>
+      </div>
+      <div class="err" id="err-q12">Please select an option.</div>
+    </div>
+
+    <div class="actions">
+      <button class="btn-back" onclick="showStep(3)">← Back</button>
+      <button class="btn-submit" onclick="submitForm()">Submit response</button>
+    </div>
+  </div>
+
+  <!-- Success -->
+  <div id="step-5" style="display:none">
+    <div class="success-wrap">
+      <div class="success-icon">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 8" stroke="#3B6D11" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <h2>Thank you!</h2>
+      <p>Your response has been recorded.<br>This survey is conducted by</p>
+      <div class="success-group">Insight Alliance</div>
+      <br><br>
+      <button class="btn-next" onclick="resetForm()">Submit another response</button>
+    </div>
+  </div>
+
+</div>
+
+<!-- RESPONSES TAB -->
+<div id="data-tab" class="page sheet-page" style="max-width:100%">
+  <div class="sheet-top">
+    <div style="display:flex;align-items:center;gap:10px">
+      <h2>Responses</h2>
+      <span class="count-badge" id="resp-count">0 responses</span>
+    </div>
+    <div style="display:flex;gap:8px">
+      <button class="btn-export" onclick="exportCSV()">Export CSV</button>
+      <button class="btn-clear" onclick="clearData()">Clear all</button>
+    </div>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th><th>Submitted</th><th>Name</th><th>Field of study</th>
+          <th>CGPA</th><th>Semester</th><th>Fixed schedule</th>
+          <th>Study hrs/day</th><th>Assignments on time</th><th>Distraction (1–5)</th>
+          <th>When unmotivated</th><th>Concept speed</th><th>Learning style</th>
+          <th>Main contributor</th><th>Smart peer underperformed</th><th>Outperformed smarter peer</th>
+        </tr>
+      </thead>
+      <tbody id="resp-body">
+        <tr><td colspan="16" class="no-data">No responses yet. Share the form to start collecting data.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+const answers = {};
+
+function showTab(pageId, tabId) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(pageId).classList.add('active');
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(tabId).classList.add('active');
+  if (pageId === 'data-tab') renderTable();
+}
+
+function showStep(n) {
+  for (let i = 0; i <= 5; i++) {
+    const el = document.getElementById('step-' + i);
+    if (el) el.style.display = (i === n ? 'block' : 'none');
+  }
+  window.scrollTo(0, 0);
+}
+
+function pick(qid, el, val) {
+  document.querySelectorAll('#' + qid + ' .choice').forEach(c => c.classList.remove('sel'));
+  el.classList.add('sel');
+  answers[qid] = val;
+  const err = document.getElementById('err-' + qid);
+  if (err) err.classList.remove('show');
+}
+
+function pickRating(qid, btn, val) {
+  document.querySelectorAll('#' + qid + ' .r-btn').forEach(b => b.classList.remove('sel'));
+  btn.classList.add('sel');
+  answers[qid] = val;
+  const err = document.getElementById('err-' + qid);
+  if (err) err.classList.remove('show');
+}
+
+function startForm() {
+  const field = document.getElementById('inp-field').value.trim();
+  if (!field) { document.getElementById('err-field').classList.add('show'); return; }
+  answers.name = document.getElementById('inp-name').value.trim() || 'Anonymous';
+  answers.field = field;
+  showStep(1);
+}
+
+function nextFrom(step) {
+  let ok = true;
+  if (step === 1) {
+    if (!answers.q1) { document.getElementById('err-q1').classList.add('show'); ok = false; }
+    if (!answers.q2) { document.getElementById('err-q2').classList.add('show'); ok = false; }
+  } else if (step === 2) {
+    ['q3','q4','q5','q6','q7'].forEach(q => {
+      if (!answers[q]) { document.getElementById('err-' + q).classList.add('show'); ok = false; }
+    });
+  } else if (step === 3) {
+    ['q8','q9'].forEach(q => {
+      if (!answers[q]) { document.getElementById('err-' + q).classList.add('show'); ok = false; }
+    });
+  }
+  if (ok) showStep(step + 1);
+}
+
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzSxpQbeRqKqZKx_dMGBzqxs5RC5Ftm1jXJl_aZkoU1rcu8ukPrlgYrytGXJQxDl8Gjpg/exec";
+
+function submitForm() {
+  let ok = true;
+  ['q10','q11','q12'].forEach(q => {
+    if (!answers[q]) { document.getElementById('err-' + q).classList.add('show'); ok = false; }
+  });
+  if (!ok) return;
+
+  const payload = {
+    ts: new Date().toLocaleString(),
+    name: answers.name, field: answers.field,
+    q1: answers.q1, q2: answers.q2, q3: answers.q3, q4: answers.q4,
+    q5: answers.q5, q6: answers.q6, q7: answers.q7, q8: answers.q8,
+    q9: answers.q9, q10: answers.q10, q11: answers.q11, q12: answers.q12
+  };
+
+  // Save locally
+  const stored = JSON.parse(localStorage.getItem('ia_responses') || '[]');
+  stored.push(payload);
+  localStorage.setItem('ia_responses', JSON.stringify(stored));
+
+  // Send to Google Sheets via Apps Script
+  fetch(GOOGLE_SCRIPT_URL, {
+    method: "POST",
+    body: JSON.stringify(payload)
+  })
+  .then(() => showStep(5))
+  .catch(err => {
+    console.error("Google Sheets sync failed:", err);
+    showStep(5); // Still show success — local save succeeded
+  });
+}
+
+function resetForm() {
+  Object.keys(answers).forEach(k => delete answers[k]);
+  document.getElementById('inp-name').value = '';
+  document.getElementById('inp-field').value = '';
+  document.getElementById('q2').value = '';
+  document.querySelectorAll('.choice').forEach(c => c.classList.remove('sel'));
+  document.querySelectorAll('.r-btn').forEach(b => b.classList.remove('sel'));
+  document.querySelectorAll('.err').forEach(e => e.classList.remove('show'));
+  showStep(0);
+}
+
+function renderTable() {
+  const data = JSON.parse(localStorage.getItem('ia_responses') || '[]');
+  document.getElementById('resp-count').textContent = data.length + (data.length === 1 ? ' response' : ' responses');
+  const tbody = document.getElementById('resp-body');
+  if (!data.length) {
+    tbody.innerHTML = '<tr><td colspan="16" class="no-data">No responses yet. Share the form to start collecting data.</td></tr>';
+    return;
+  }
+  tbody.innerHTML = data.map((r, i) => `<tr>
+    <td style="color:#aaa">${i+1}</td>
+    <td style="color:#888;font-size:11px">${r.ts}</td>
+    <td>${r.name}</td><td>${r.field}</td>
+    <td>${r.q1||''}</td><td>${r.q2||''}</td><td>${r.q3||''}</td>
+    <td>${r.q4||''}</td><td>${r.q5||''}</td>
+    <td style="text-align:center;font-weight:500">${r.q6||''}</td>
+    <td>${r.q7||''}</td><td>${r.q8||''}</td><td>${r.q9||''}</td>
+    <td>${r.q10||''}</td><td>${r.q11||''}</td><td>${r.q12||''}</td>
+  </tr>`).join('');
+}
+
+function exportCSV() {
+  const data = JSON.parse(localStorage.getItem('ia_responses') || '[]');
+  if (!data.length) { alert('No responses to export yet.'); return; }
+  const h = ['#','Submitted','Name','Field of study','CGPA','Semester','Fixed schedule','Study hrs/day','Assignments on time','Distraction rating','When unmotivated','Concept speed','Learning style','Main contributor','Smart peer underperformed','Outperformed smarter peer'];
+  const rows = data.map((r,i) => [i+1,r.ts,r.name,r.field,r.q1,r.q2,r.q3,r.q4,r.q5,r.q6,r.q7,r.q8,r.q9,r.q10,r.q11,r.q12].map(v=>'"'+String(v||'').replace(/"/g,'""')+'"').join(','));
+  const csv = [h.join(','), ...rows].join('\n');
+  const a = document.createElement('a');
+  a.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent(csv);
+  a.download = 'insight_alliance_responses.csv';
+  a.click();
+}
+
+function clearData() {
+  if (confirm('Delete all responses? This cannot be undone.')) {
+    localStorage.removeItem('ia_responses');
+    renderTable();
+  }
+}
+
+showStep(0);
+</script>
+</body>
+</html>
